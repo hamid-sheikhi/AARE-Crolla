@@ -422,6 +422,10 @@ private fun RailContent(state: CarUiState, actions: CarActions, horizontal: Bool
     }
     val mic: @Composable () -> Unit = { MicButton(state.listening, touch, iconSize, stop = state.voiceButtonIsStop) { actions.assistant() } }
     val bell = { state.apps.firstOrNull { it.kind == CarAppKind.NOTIFICATIONS }?.let(actions::openApp) }
+    val exitApp = state.apps.firstOrNull { it.kind == CarAppKind.EXIT }
+    val exitCar: @Composable () -> Unit = {
+        exitApp?.let { app -> RailApp(app, Icons.Rounded.Home, false, touch, iconSize, logoSize) { actions.openApp(app) } }
+    }
     val container = MaterialTheme.colorScheme.surfaceContainerLowest
     // One poll of the phone's status for the whole rail: its battery widget and network icons share it.
     val phoneStatus = rememberPhoneStatus()
@@ -435,7 +439,7 @@ private fun RailContent(state: CarUiState, actions: CarActions, horizontal: Bool
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val driverEnd: @Composable () -> Unit = { Row(horizontalArrangement = Arrangement.spacedBy(appSpacing), verticalAlignment = Alignment.CenterVertically) {
-                if (state.driverOnRight) { menu(); mic() } else { mic(); menu() }
+                if (state.driverOnRight) { menu(); mic(); exitCar() } else { exitCar(); mic(); menu() }
             } }
             // On a tight bar the weather gives up its spot first; the clock and battery stay.
             val widgets = if (tightBar) railWidgets - RailWidget.WEATHER else railWidgets
@@ -474,6 +478,10 @@ private fun RailContent(state: CarUiState, actions: CarActions, horizontal: Bool
                     verticalArrangement = Arrangement.spacedBy(appGap),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) { apps(fit.recentSlots, fit.settings, fit.phone) }
+            }
+            if (exitApp != null) {
+                exitCar()
+                Spacer(Modifier.height(8.dp))
             }
             menu()
             Spacer(Modifier.height(8.dp))
