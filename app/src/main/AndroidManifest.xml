@@ -120,6 +120,7 @@
         <!-- Wired head units switch the phone to accessory mode with these strings. -->
         <activity
             android:name=".transport.UsbAccessoryActivity"
+            android:enabled="false"
             android:exported="true"
             android:excludeFromRecents="true"
             android:noHistory="true"
@@ -245,7 +246,7 @@
         <!-- Started by Android when an associated car's Bluetooth connects (Android 13+ only). -->
         <service
             android:name=".transport.wireless.CarPresenceService"
-            android:enabled="@bool/companion_presence"
+            android:enabled="false"
             android:exported="true"
             android:permission="android.permission.BIND_COMPANION_DEVICE_SERVICE"
             tools:targetApi="33">
@@ -256,6 +257,7 @@
 
         <receiver
             android:name=".service.WirelessReceiver"
+            android:enabled="false"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.bluetooth.device.action.ACL_CONNECTED" />
@@ -265,6 +267,7 @@
 
         <receiver
             android:name=".service.BootReceiver"
+            android:enabled="false"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
