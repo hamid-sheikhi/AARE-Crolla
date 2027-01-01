@@ -45,8 +45,11 @@ fun CarLifeCard() {
                     Text("Start Corolla Wi-Fi")
                 }
             } else {
+                Button(onClick = { CarLifeService.goToCarHome() }) {
+                    Text("Toyota Home")
+                }
                 OutlinedButton(onClick = { CarLifeService.stop(ctx) }) {
-                    Text("Stop Corolla Wi-Fi")
+                    Text("Stop")
                 }
             }
         }

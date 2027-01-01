@@ -70,10 +70,16 @@ class CarLifeService : Service() {
         return START_STICKY
     }
 
+    override fun onCreate() {
+        super.onCreate()
+        instance = this
+    }
+
     override fun onDestroy() {
         shutdown()
         uiScope.cancel()
         scope.cancel()
+        if (instance === this) instance = null
         super.onDestroy()
     }
 
@@ -179,6 +185,8 @@ class CarLifeService : Service() {
         rt.densityDpi = dpi
         rt.screenWidthDp = (width * 160) / dpi
         rt.screenHeightDp = (height * 160) / dpi
+        rt.exitLabel = "Toyota"
+        rt.exitToCar = { scope.launch { s.goToCarHome() } }
         rt.start()
         mediaHub = hub
         runtime = rt
@@ -249,6 +257,15 @@ class CarLifeService : Service() {
                 context,
                 Intent(context, CarLifeService::class.java).setAction(ACTION_START),
             )
+        }
+
+        @Volatile private var instance: CarLifeService? = null
+
+        fun goToCarHome(): Boolean {
+            val svc = instance ?: return false
+            val s = svc.session ?: return false
+            svc.scope.launch { s.goToCarHome() }
+            return true
         }
 
         fun stop(context: Context) {

@@ -80,6 +80,13 @@ class CarLifeSession(
         )
     }
 
+    /** Asks the Toyota Corolla head unit to return to its native home screen while keeping CarLife connected. */
+    fun goToCarHome(): Boolean {
+        if (!matched || !cmd(CarLifeProtocol.CMD_GO_TO_DESKTOP)) return false
+        CarLifeLog.i(tag, "Requested head unit to return to native home screen while keeping CarLife connected")
+        return true
+    }
+
     fun stop() {
         runCatching { link.stop() }
         reset()
