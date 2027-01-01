@@ -142,6 +142,12 @@
             android:exported="false"
             android:foregroundServiceType="connectedDevice|mediaProjection|microphone|location" />
 
+        <!-- Direct Baidu CarLife Wi-Fi transport for Toyota Corolla head units. -->
+        <service
+            android:name=".carlife.CarLifeService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
         <!-- AARE as a voice engine: navigation apps' prompts go to the car's guidance channel. -->
         <service
             android:name=".tts.CarTtsService"
