@@ -432,6 +432,9 @@ object NetUtil {
         return out
     }
 
+    private val HOTSPOT_NAMES = listOf("swlan", "ap", "softap", "wlan1", "wlan2", "wifi_ap")
+    private fun isSoftApInterfaceName(name: String): Boolean = HOTSPOT_NAMES.any { name.startsWith(it) }
+
     /** Returns distinct IPv4 broadcast addresses for up, non-loopback interfaces matching [include]. */
     fun broadcastAddresses(include: (String) -> Boolean): List<InetAddress> = try {
         NetworkInterface.getNetworkInterfaces().toList()
