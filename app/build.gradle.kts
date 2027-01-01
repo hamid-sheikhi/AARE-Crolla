@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "net.prototux.aare"
+              applicationId = "net.prototux.aare.corolla"
         // Android 7. Newer features need newer Android: notification channels and foreground-
         // service start (8), car audio by screen capture and the modern Wi-Fi join (10), Shizuku
         // capture (12); older phones fall back or go without. A one-time notice on Android 7
