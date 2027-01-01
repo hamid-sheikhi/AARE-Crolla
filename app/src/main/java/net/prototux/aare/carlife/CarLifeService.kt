@@ -50,6 +50,7 @@ class CarLifeService : Service() {
     private val uiScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val main = Handler(Looper.getMainLooper())
     private var wakeLock: PowerManager.WakeLock? = null
+    private val beacon = CarLifeBeacon(scope)
     private var session: CarLifeSession? = null
     private var runtime: CarRuntime? = null
     private var mediaHub: MediaHub? = null
@@ -136,6 +137,7 @@ class CarLifeService : Service() {
                 _status.value = Status(running = true, state = st, label = text)
             }
         }
+        beacon.start()
         s.start()
         _status.value = Status(running = true, state = CarLifeSession.State.Idle, label = "CarLife Wi-Fi: waiting for Corolla")
     }
@@ -203,6 +205,7 @@ class CarLifeService : Service() {
     }
 
     private fun shutdown() {
+        beacon.stop()
         session?.stop()
         session = null
         main.post { teardownProjection() }
